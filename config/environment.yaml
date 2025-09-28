@@ -1,0 +1,223 @@
+# AI Dev Team - Environment Configuration
+# Environment settings for the multi-agent development system
+
+# Development Environment
+development:
+  debug: true
+  log_level: "DEBUG"
+  hot_reload: true
+  mock_external_apis: true
+  
+# Production Environment  
+production:
+  debug: false
+  log_level: "INFO"
+  hot_reload: false
+  mock_external_apis: false
+
+# LLM Provider Settings
+llm_providers:
+  openai:
+    model: "gpt-4"
+    temperature: 0.7
+    max_tokens: 4000
+    timeout: 30
+
+  anthropic:
+    model: "claude-3-sonnet"
+    temperature: 0.7
+    max_tokens: 4000
+    timeout: 30
+
+  groq:
+    model: "llama3-8b-8192"
+    temperature: 0.7
+    max_tokens: 4000
+    timeout: 30
+
+  # Local LLM Providers (via Ollama + LiteLLM)
+  local_ollama:
+    enabled: true
+    base_url: "http://localhost:11434"
+    timeout: 60
+
+    # Agent-specific model assignments
+    agent_models:
+      orchestrator: "deepseek-r1-tool-calling:14b"
+      code_reviewer: "qwen2.5-coder:7b"
+      devops: "codellama:13b-instruct"
+      researcher: "openchat:7b-v3.5-1210"
+      product_manager: "openchat:7b-v3.5-1210"
+      task_manager: "llama3.2:latest"
+      documentation: "llama3.2:latest"
+
+    # Model configurations
+    models:
+      "deepseek-r1-tool-calling:14b":
+        temperature: 0.3
+        max_tokens: 4000
+        use_case: "reasoning, coordination, tool_calling"
+
+      "qwen2.5-coder:7b":
+        temperature: 0.1
+        max_tokens: 4000
+        use_case: "code_analysis, code_review"
+
+      "codellama:13b-instruct":
+        temperature: 0.2
+        max_tokens: 4000
+        use_case: "infrastructure_code, devops"
+
+      "openchat:7b-v3.5-1210":
+        temperature: 0.7
+        max_tokens: 4000
+        use_case: "general_purpose, analysis"
+
+      "llama3.2:latest":
+        temperature: 0.5
+        max_tokens: 2000
+        use_case: "simple_tasks, documentation"
+
+  # Alternative: vLLM for production (uncomment when ready)
+  # local_vllm:
+  #   enabled: false
+  #   base_url: "http://localhost:8000"
+  #   timeout: 60
+  #   tensor_parallel_size: 1
+  #   gpu_memory_utilization: 0.9
+
+# Agent Communication Settings
+communication:
+  message_queue_size: 1000
+  message_timeout: 300  # seconds
+  retry_attempts: 3
+  heartbeat_interval: 30  # seconds
+  
+# Project Settings
+project:
+  default_language: "python"
+  supported_languages:
+    - "python"
+    - "javascript"
+    - "typescript"
+    - "java"
+    - "go"
+    - "rust"
+  
+  default_framework: "fastapi"
+  supported_frameworks:
+    - "fastapi"
+    - "django"
+    - "flask"
+    - "express"
+    - "nextjs"
+    - "react"
+    - "vue"
+    - "angular"
+
+# Integration Settings
+integrations:
+  slack:
+    enabled: true
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channel: "#ai-dev-team"
+    notifications:
+      - "project_start"
+      - "phase_complete"
+      - "task_complete"
+      - "issue_escalation"
+  
+  github:
+    enabled: true
+    token: "${GITHUB_TOKEN}"
+    organization: "${GITHUB_ORG}"
+    default_branch: "main"
+  
+  docker:
+    enabled: true
+    registry: "${DOCKER_REGISTRY}"
+    namespace: "ai-dev-team"
+  
+  postman:
+    enabled: true
+    api_key: "${POSTMAN_API_KEY}"
+    workspace_id: "${POSTMAN_WORKSPACE_ID}"
+  
+  supabase:
+    enabled: true
+    url: "${SUPABASE_URL}"
+    key: "${SUPABASE_ANON_KEY}"
+    table_name: "agent_memories"
+    memory_retention_days: 90  # Auto-purge after 90 days
+
+# Security Settings
+security:
+  encryption_key: "${ENCRYPTION_KEY}"
+  jwt_secret: "${JWT_SECRET}"
+  rate_limiting:
+    requests_per_minute: 100
+    burst_size: 20
+  
+  api_keys:
+    openai: "${OPENAI_API_KEY}"
+    anthropic: "${ANTHROPIC_API_KEY}"
+    groq: "${GROQ_API_KEY}"
+
+# Monitoring and Logging
+monitoring:
+  enabled: true
+  metrics_endpoint: "/metrics"
+  health_check_endpoint: "/health"
+  
+  logging:
+    level: "INFO"
+    format: "json"
+    output: "file"
+    file_path: "logs/ai-dev-team.log"
+    max_size: "100MB"
+    backup_count: 5
+
+# Database Settings
+database:
+  type: "sqlite"  # sqlite, postgresql, mysql
+  url: "sqlite:///ai_dev_team.db"
+  pool_size: 10
+  max_overflow: 20
+  
+  # For production, use:
+  # type: "postgresql"
+  # url: "${DATABASE_URL}"
+
+# File Storage
+storage:
+  type: "local"  # local, s3, gcs
+  base_path: "./storage"
+  max_file_size: "100MB"
+  
+  # For production, use:
+  # type: "s3"
+  # bucket: "${S3_BUCKET}"
+  # region: "${AWS_REGION}"
+
+# Task Queue Settings
+task_queue:
+  type: "memory"  # memory, redis, celery
+  max_workers: 10
+  task_timeout: 3600  # seconds
+  
+  # For production, use:
+  # type: "redis"
+  # url: "${REDIS_URL}"
+
+# Development Tools
+dev_tools:
+  code_formatter: "black"
+  linter: "flake8"
+  type_checker: "mypy"
+  test_runner: "pytest"
+  
+  pre_commit_hooks:
+    - "black"
+    - "flake8"
+    - "mypy"
+    - "isort"
