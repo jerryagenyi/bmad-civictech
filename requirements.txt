@@ -1,0 +1,298 @@
+# AI Dev Team - Multi-Agent Software Development Company
+# Core Dependencies for Multi-Agent Development System
+
+# =============================================================================
+# CORE FRAMEWORK
+# =============================================================================
+
+# LangGraph - Agent orchestration and workflow management
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+
+# LangChain Core Components
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-vectorstores>=0.3.0
+
+# =============================================================================
+# MCP SERVERS & INTEGRATIONS
+# =============================================================================
+
+# ESSENTIAL MCP SERVERS (install when ready)
+# Context7 MCP - Documentation and context packaging
+# Install: npx -y @upstash/context7-mcp@latest
+
+# Sequential Server MCP - Step-by-step reasoning
+# Install: npx -y @modelcontextprotocol/server-sequential@latest
+
+# Time Server MCP - Time awareness and scheduling
+# Install: npx -y @modelcontextprotocol/server-time@latest
+
+# Playwright MCP - Browser automation and UI testing
+# Install: npx -y @playwright/mcp@latest
+
+# ADDITIONAL MCP SERVERS (setup later)
+# Supabase MCP - Agent memory storage and persistence
+# Install: npx -y @supabase/mcp@latest
+
+# GitHub MCP - Repository management and integration
+# Install: npx -y @github/mcp@latest
+
+# Postman MCP - API testing and development
+# Install: npx -y @postman/mcp@latest
+
+# OPTIONAL MCP SERVERS (nice-to-have)
+# Ref Server MCP - Reference-aware reasoning
+# Install: npx -y @modelcontextprotocol/server-ref@latest
+
+# Explain Server MCP - Teachable breakdowns
+# Install: npx -y @modelcontextprotocol/server-explain@latest
+
+# Fix Server MCP - Bug fixing suggestions
+# Install: npx -y @modelcontextprotocol/server-fix@latest
+
+# =============================================================================
+# AI & LLM INTEGRATIONS
+# =============================================================================
+
+# OpenAI Integration
+openai>=1.50.0
+tiktoken>=0.7.0
+
+# Alternative LLM Providers
+anthropic>=0.25.0  # Claude
+cohere>=4.0.0       # Cohere
+groq>=0.4.0         # Groq
+
+# Local LLM Serving (recommended for development)
+litellm>=1.0.0      # Unified API for local/cloud LLMs
+# vllm>=0.2.0         # High-performance local inference (save for production)
+
+# =============================================================================
+# RECOMMENDED LOCAL MODELS (via Ollama)
+# =============================================================================
+#
+# Current Setup Analysis:
+# - GPU: RX6800XT 16GB VRAM (excellent for local LLMs)
+# - RAM: 64GB (supports large models)
+# - Multi-agent system with 7 specialized agents
+#
+# MODELS:
+# - deepseek-r1-tool-calling:14b (9GB)   # Best reasoning, tool calling
+# - codellama:13b-instruct (7.4GB)       # Good code model
+# - openchat:7b-v3.5-1210 (4.1GB)        # Fast general purpose
+# - llama3.2:latest (2GB)                # Very fast for simple tasks
+# - nomic-embed-text:latest (274MB)      # Embeddings
+# - ollama pull qwen2.5-coder:7b            # Excellent code analysis (~4GB)
+# 
+# SUPABASE INTEGRATION:
+# supabase>=2.0.0                         # Agent memory storage
+# postgrest>=0.13.0                      # Supabase client
+#
+# ESSENTIAL MCP SERVERS FOR LOCAL DEV:
+# npx -y @supabase/mcp@latest            # Supabase MCP server
+# npx -y @postman/mcp@latest             # Postman MCP server  
+# npx -y @github/mcp@latest              # GitHub MCP server
+#
+# AGENT-MODEL MAPPING:
+# - Orchestrator: deepseek-r1-tool-calling:14b (coordination & reasoning)
+# - Code Review: qwen2.5-coder:7b (specialized code analysis)
+# - DevOps: codellama:13b-instruct (infrastructure code)
+# - Research: openchat:7b-v3.5-1210 (general analysis)
+# - Product Manager: openchat:7b-v3.5-1210 (business reasoning)
+# - Task Manager: llama3.2:latest (fast organization)
+# - Documentation: llama3.2:latest (quick writing)
+#
+# PERFORMANCE NOTES:
+# - 16GB VRAM can handle 2-3 concurrent models
+# - Agents don't run simultaneously, so memory sharing works well
+# - Consider vLLM for production (2-4x faster than Ollama)
+# - LiteLLM provides unified API and model routing
+#
+
+# =============================================================================
+# DEVELOPMENT TOOLS
+# =============================================================================
+
+# Core Python Development
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+typing-extensions>=4.8.0
+
+# Async Support
+asyncio-mqtt>=0.16.0
+aiohttp>=3.9.0
+httpx>=0.27.0
+
+# Data Processing
+pandas>=2.1.0
+numpy>=1.24.0
+pydantic-settings>=2.0.0
+
+# =============================================================================
+# COMMUNICATION & INTEGRATION
+# =============================================================================
+
+# Slack Integration
+slack-sdk>=3.26.0
+slack-bolt>=1.18.0
+
+# GitHub Integration
+PyGithub>=2.1.0
+github-webhook>=1.0.0
+
+# API Development
+fastapi>=0.110.0
+uvicorn>=0.27.0
+pydantic>=2.0.0
+
+# =============================================================================
+# DEVOPS & INFRASTRUCTURE
+# =============================================================================
+
+# Docker & Containerization
+docker>=7.0.0
+docker-compose>=1.29.0
+
+# Infrastructure Tools
+cloudflared>=2024.1.0
+traefik>=2.10.0
+
+# CI/CD & Automation
+github3.py>=3.3.0
+jenkinsapi>=0.3.13
+
+# =============================================================================
+# TESTING & QUALITY ASSURANCE
+# =============================================================================
+
+# Testing Framework
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+
+# Code Quality
+black>=23.0.0
+flake8>=6.0.0
+mypy>=1.7.0
+isort>=5.12.0
+
+# Security
+bandit>=1.7.5
+safety>=2.3.0
+
+# =============================================================================
+# WEB SCRAPING & DATA COLLECTION
+# =============================================================================
+
+# Web Scraping
+scrapy>=2.11.0
+beautifulsoup4>=4.12.0
+selenium>=4.16.0
+requests>=2.31.0
+
+# Browser Automation
+playwright>=1.40.0
+
+# =============================================================================
+# DOCUMENTATION & KNOWLEDGE MANAGEMENT
+# =============================================================================
+
+# Documentation Generation
+mkdocs>=1.5.0
+mkdocs-material>=9.4.0
+sphinx>=7.1.0
+
+# Markdown Processing
+markdown>=3.5.0
+python-markdown>=3.5.0
+
+# =============================================================================
+# MONITORING & OBSERVABILITY
+# =============================================================================
+
+# Logging
+structlog>=23.2.0
+loguru>=0.7.0
+
+# Monitoring
+prometheus-client>=0.19.0
+grafana-api>=1.0.3
+
+# =============================================================================
+# DATABASE & STORAGE
+# =============================================================================
+
+# Database ORMs
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+
+# Vector Databases (for embeddings)
+chromadb>=0.4.0
+pinecone-client>=2.2.0
+
+# =============================================================================
+# UTILITIES
+# =============================================================================
+
+# File Processing
+python-magic>=0.4.27
+python-magic-bin>=0.4.14
+
+# Date/Time Handling
+python-dateutil>=2.8.0
+pytz>=2023.3
+
+# Configuration Management
+pyyaml>=6.0.0
+toml>=0.10.2
+configparser>=6.0.0
+
+# =============================================================================
+# DEVELOPMENT ENVIRONMENT
+# =============================================================================
+
+# Jupyter Notebooks (for agent development)
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# Development Tools
+pre-commit>=3.5.0
+black>=23.0.0
+isort>=5.12.0
+
+# =============================================================================
+# OPTIONAL: ADVANCED FEATURES
+# =============================================================================
+
+# Machine Learning (for agent learning)
+scikit-learn>=1.3.0
+transformers>=4.35.0
+torch>=2.1.0
+
+# Computer Vision (for UI testing)
+opencv-python>=4.8.0
+pillow>=10.0.0
+
+# Natural Language Processing
+spacy>=3.7.0
+nltk>=3.8.0
+
+# =============================================================================
+# INSTALLATION NOTES
+# =============================================================================
+
+# MCP Servers (install separately):
+# npx -y @upstash/context7-mcp@latest
+# npx -y @modelcontextprotocol/server-sequential@latest
+# npx -y @modelcontextprotocol/server-time@latest
+# npx -y @playwright/mcp@latest
+# npx -y @modelcontextprotocol/server-ref@latest
+# npx -y @modelcontextprotocol/server-explain@latest
+# npx -y @modelcontextprotocol/server-fix@latest
+
+# Node.js Dependencies (for MCP servers):
+# npm install -g @modelcontextprotocol/cli
+# npm install -g playwright

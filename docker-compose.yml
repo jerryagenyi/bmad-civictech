@@ -1,0 +1,57 @@
+# AI Dev Team - Docker Compose
+# Optimized for local development with Ollama + LiteLLM
+
+version: '3.8'
+
+services:
+  # LiteLLM Proxy (unified API for local/cloud LLMs)
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: ai-dev-team-litellm
+    ports:
+      - "4000:4000"
+    environment:
+      - LITELLM_LOG_LEVEL=INFO
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    volumes:
+      - ./config/litellm.yaml:/app/litellm.yaml:ro
+    command: litellm --config /app/litellm.yaml
+    restart: unless-stopped
+    networks:
+      - ai-dev-team
+
+  # Optional: Redis for production (uncomment when needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: ai-dev-team-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - ai-dev-team
+
+  # Optional: PostgreSQL for production (uncomment when needed)
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: ai-dev-team-postgres
+  #   environment:
+  #     - POSTGRES_DB=ai_dev_team
+  #     - POSTGRES_USER=ai_dev_team
+  #     - POSTGRES_PASSWORD=ai_dev_team_password
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - ai-dev-team
+
+networks:
+  ai-dev-team:
+    driver: bridge
+
+# volumes:
+#   redis_data:
+#   postgres_data:
