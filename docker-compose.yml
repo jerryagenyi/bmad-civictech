@@ -19,6 +19,8 @@ services:
     restart: unless-stopped
     networks:
       - ai-dev-team
+    security_opt:
+      - no-new-privileges:true
 
   # Optional: Redis for production (uncomment when needed)
   # redis:
